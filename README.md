@@ -2,7 +2,7 @@
 
 Hand-drawn, interactive miniatures of places in India.
 
-- **[Shree Jagannath Temple and Bada Danda, Puri](https://anokhabharat.com/puri/)**: turn and zoom the temple, switch between the dry season and the monsoon, and see Snana Yatra and Rath Yatra.
+- **[Shree Jagannath Temple and Bada Danda, Puri](https://anokhabharat.com/puri/)**: turn and zoom the temple, switch between the dry season and the monsoon, and see Rath Yatra with its three chariots.
 
 Map created and visually planned by Ambika Prasanna Dhal.
 

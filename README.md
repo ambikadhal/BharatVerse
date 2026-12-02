@@ -1,4 +1,4 @@
-# BharatVerse
+# Anokha Bharat
 
 Hand-drawn, interactive miniatures of places in India.
 

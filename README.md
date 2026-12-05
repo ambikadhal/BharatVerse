@@ -5,8 +5,6 @@ Hand-drawn, interactive miniatures of places in India.
 - **[Shree Jagannath Temple and Bada Danda, Puri](https://anokhabharat.com/puri/)**: turn and zoom the temple, switch between the dry season and the monsoon, and see Rath Yatra with its three chariots.
 - **[Sun Temple, Konark](https://anokhabharat.com/konark/)**: the stone chariot with its wheels and horses, the Jagamohana and the Nata Mandir, with Magha Saptami.
 
-Map created and visually planned by Ambika Prasanna Dhal.
-
 ## Credits
 
 - Map data © OpenStreetMap contributors (ODbL). Sources for every landmark, season and festival are listed in each page's Field Notes.

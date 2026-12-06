@@ -1489,14 +1489,41 @@ function blockParts(ring, depth, H, avoid) {    // sandstone arcaded blocks lini
   }
   return out;
 }
-function kvtParts(b) {
-  const c = b.obb.c, ax = b.obb.ax, parts = [], court = ccw(b.ring);
-  parts.push({ fp: court, z1: 1, svg: () => prism(court, 0, .9, STEP, MB) + bands(court, 0, .9) });
-  const sanct = oRing(c, ax, -2, 0, 9, 9), hall = oRing(c, ax, 11, 0, 11, 11), P = R2(c, ax, -2, 0), Q = R2(c, ax, 11, 0);
-  parts.push({ fp: sanct, z1: 20, svg: () => prism(sanct, .9, 8, SS, SL) + bands(sanct, .9, 8) + arches(sanct, 1.2, 7.4, 2.4) + eaveSlab(P[0], P[1], 4.5, 4.5, 8) + spire(P[0], P[1], 8.8, 3.9, 9.5, .8, true, GOLDL) });
-  parts.push({ fp: hall, z1: 15, svg: () => prism(hall, .9, 6.6, SS, SL) + bands(hall, .9, 6.6) + arches(hall, 1.2, 6, 2.5) + eaveSlab(Q[0], Q[1], 5.6, 5.6, 6.6)
-    + [-2.6, 2.6].map(o => { const D = R2(c, ax, 11, o); return dome(D[0], D[1], 7.3, 2.5, GOLDL) }).join('') });
-  for (const [u, v] of [[-13, -12], [-13, 12], [26, -13], [26, 13], [4, -16], [4, 16]]) { const pp = R2(c, ax, u, v); parts.push({ fp: rect(pp[0], pp[1], 6, 6), z1: 10, svg: () => miniShrine(pp[0], pp[1], 5, 5, 4.5) }); }
+function nandi(c, ax, u, v, z) {                // the white bull Nandi on a low dais, facing the sanctum (illustrative)
+  const W = '#f1ece2', P = (du, dv = 0) => R2(c, ax, u + du, v + dv), h = P(1.5), hump = P(-.3);
+  return prism(oRing(c, ax, u, v, 4.4, 3.2), z, z + .5, STEP, RISER) + prism(oRing(c, ax, u, v, 2.6, 1.3), z + .5, z + 1.6, W, SL) + prism(oRing(c, ax, u + 1.55, v, 1, .8), z + 1.1, z + 2.2, W, SL)
+    + ball([hump[0], hump[1], z + 1.8], .5, soft(W), .1) + stick([h[0], h[1], z + 2.2], [h[0] + ax[0] * .3 - ax[1] * .5, h[1] + ax[1] * .3 + ax[0] * .5, z + 2.7], .1, '#d8c9a8') + stick([h[0], h[1], z + 2.2], [h[0] + ax[0] * .3 + ax[1] * .5, h[1] + ax[1] * .3 - ax[0] * .5, z + 2.7], .1, '#d8c9a8');
+}
+function trident(x, y, z, k) {                  // the gilt trident above the spire
+  let s = stick([x, y, z], [x, y, z + 3 * k], .09 * k, GOLD);
+  for (const o of [-.45, 0, .45]) s += stick([x + o * k, y, z + 2.4 * k], [x + o * k, y, z + (o ? 3.3 : 3.9) * k], .06 * k, GOLD);
+  return s + stick([x - .5 * k, y, z + 2.4 * k], [x + .5 * k, y, z + 2.4 * k], .07 * k, GOLD);
+}
+function jnanaVapi(x, y, z) {                   // the well, under a small pillared canopy
+  return lathe(x, y, [[1.7, z], [1.7, z + .7], [1.2, z + .7]], STONE, 18) + chhatri(x, y, z + .7, 1.2);
+}
+function colonnade(c, ax, u, v, len, z) {       // the low-roofed pillared colonnade (the Gyan Vapi precinct, after Baiza Bai, 1828)
+  let s = '';
+  const n = Math.max(3, Math.round(len / 2.3));
+  for (let i = 0; i <= n; i++) for (const dv of [-1.1, 1.1]) { const p = R2(c, ax, u - len / 2 + len * i / n, v + dv); s += stick([p[0], p[1], z], [p[0], p[1], z + 3.2], .22, SL); }
+  return s + prism(oRing(c, ax, u, v, len + .8, 3.2), z + 3.2, z + 3.7, SD, SL) + prism(oRing(c, ax, u, v, len + .4, 2.8), z + 3.7, z + 4, SS, SL);
+}
+function kvtParts(b, G) {
+  const c = b.obb.c, ax = b.obb.ax, parts = [], court = ccw(b.ring), nx = [-ax[1], ax[0]];
+  const sanct = oRing(c, ax, -2, 0, 12, 12), hall = oRing(c, ax, 11.5, 0, 12, 13), P = R2(c, ax, -2, 0), Q = R2(c, ax, 11.5, 0);
+  parts.push({ fp: sanct, z1: 27, svg: () => prism(sanct, .9, 8.6, SS, SL) + bands(sanct, .9, 8.6) + arches(sanct, 1.3, 7.6, 2.5) + prism(oRing(c, ax, -2, 0, 12.6, 12.6), 8, 8.7, SD, SL)
+    + eaveSlab(P[0], P[1], 6.5, 6.5, 8.7)
+    + spire(P[0], P[1], 9.4, 4.7, 11, .9, true, GOLDL) + trident(P[0], P[1], 9.4 + 11 + 2.2, .9) });
+  parts.push({ fp: hall, z1: 17, svg: () => {
+    let s = prism(hall, .9, 7, SS, SL) + bands(hall, .9, 7) + arches(hall, 1.3, 6.4, 2.6) + eaveSlab(Q[0], Q[1], 6.6, 7, 7) + prism(oRing(c, ax, 11.5, 0, 13.2, 14.2), 7, 7.9, SD, SL);
+    for (const o of [-3.1, 3.1]) { const D = R2(c, ax, 11.5, o); s += lathe(D[0], D[1], [[2.7, 7.9], [2.7, 8.8]], SD, 20) + dome(D[0], D[1], 8.8, 2.7, GOLDL); }
+    for (const o of [-6.4, -2.1, 2.1, 6.4]) { const p = R2(c, ax, 18.4, o); s += pillar(p[0], p[1], .9, 6.2); }
+    return s + prism(oRing(c, ax, 18.4, 0, 2.2, 15), 6.2, 6.8, SD, SL) + prism(oRing(c, ax, 20.6, 0, 2.4, 8), .9, 1.5, STEP, SL) + prism(oRing(c, ax, 22.6, 0, 2.4, 9), .9, 1.2, STEP, SL); } });
+  const N = R2(c, ax, 24, -9); parts.push({ fp: rect(N[0], N[1], 5, 4), z1: 6, svg: () => nandi(c, ax, 24, -9, .9) });
+  if (G) { const dv = [G.obb.c[0] - c[0], G.obb.c[1] - c[1]], W = [c[0] + dv[0] * .26, c[1] + dv[1] * .26], K = [c[0] + dv[0] * .44, c[1] + dv[1] * .44];
+    parts.push({ fp: rect(W[0], W[1], 4, 4), z1: 8, svg: () => jnanaVapi(W[0], W[1], .9) });
+    parts.push({ fp: rect(K[0], K[1], 14, 14), z1: 7, svg: () => colonnade(K, ax, 0, 0, 14, .9) }); }
+  for (const [u, v, h] of [[-15, -13, 5.5], [-15, 13, 4.8], [27, -14, 4.8], [27, 14, 5.5], [4, -17, 5.2], [4, 17, 4.5]]) { const pp = R2(c, ax, u, v); parts.push({ fp: rect(pp[0], pp[1], 6, 6), z1: 11, svg: () => miniShrine(pp[0], pp[1], 5, 5, h) + kalash(pp[0], pp[1], 4.6 + h + 2.2, .4) }); }
   return parts;
 }
 function plainHall(b) {                         // a neighbouring building drawn plainly, as mapped: pale walls and three low domes
@@ -1505,8 +1532,9 @@ function plainHall(b) {                         // a neighbouring building drawn
 }
 function dhamAll() {                           // the whole Dham in one piece, so the temple, the plaza and the blocks sort together
   const B = findBuilding('w1231838841'), K = findBuilding('w1231838840'), G = findBuilding('w295336827'), R = ccw(B.ring);
-  const parts = kvtParts(K).concat([plainHall(G)], blockParts(B.ring, 9, 8.5, [bbox(ccw(K.ring)), bbox(ccw(G.ring))]));
-  return obj(R, 26, () => prism(R, 0, .4, STONE, MB) + planOrder(parts.map(p => ({ fp: p.fp, z1: p.z1, svg: p.svg() }))));
+  const parts = kvtParts(K, G).concat([plainHall(G)], blockParts(B.ring, 9, 8.5, [bbox(ccw(K.ring)), bbox(ccw(G.ring))]));
+  const KR = ccw(K.ring);
+  return obj(R, 27, () => prism(R, 0, .4, STONE, MB) + prism(KR, 0, .9, STEP, MB) + bands(KR, 0, .9) + planOrder(parts.map(p => ({ fp: p.fp, z1: p.z1, svg: p.svg() }))));
 }
 function gangaDwar() { return obj(rect(221, 209, 8, 14), 17, () => gateHouse(221, 209, 8, 14, 0, 10.5)); }
 function ghats() {                             // stepped ghats along the water's edge; broad platform and umbrellas at Dashashwamedh

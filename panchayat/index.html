@@ -1409,35 +1409,58 @@ function flagPole() {
   return obj(rect(x, y, 3, 3), 10, () => lathe(x, y, [[1.1, 0], [1.1, .25], [.7, .5]], '#f2eee6', 20) + lathe(x, y, [[1.12, .02], [1.12, .12]], '#e8962a', 20) + stick([x, y, .4], [x, y, 8.6], .1, '#b8b4aa')
     + [['#f08a2c', 0], ['#f7f5ef', 1], ['#2f8a4a', 2]].map(([col, i]) => shape([[x + d[0] * .1, y + d[1] * .1, 8.5 - i * .42], [x + d[0] * 2.1, y + d[1] * 2.1, 8.45 - i * .42], [x + d[0] * 2.1, y + d[1] * 2.1, 8.03 - i * .42], [x + d[0] * .1, y + d[1] * .1, 8.08 - i * .42]], col, .1)).join(''));
 }
-function handPump() {
-  const f = frame(), p = f.pt(f.W / 2 + 6.5, f.L / 2 + 6.5), x = p[0], y = p[1], d = [-f.nf[0], -f.nf[1]];
-  return obj(rect(x, y, 4.4, 4.4), 5, () => lathe(x, y, [[1.9, 0], [1.9, .22], [1.65, .22]], '#d8d3c6', 24) + shape(atZ(circleXY(x, y, 1.65, 20), .2), '#a9a291', .1) + prism(rect(x, y, .8, .8), .2, .45, PN_CONC, PN_CONCD) + lathe(x, y, [[.3, .45], [.26, .7], [.2, 1.6], [.2, 2.4], [.12, 2.7]], '#2a4e5c', 12)
-    + stick([x, y, 2.45], [x + d[0] * .5, y + d[1] * .5, 2.1], .09, '#2a4e5c') + stick([x, y, 2.5], [x - d[0] * 1.3, y - d[1] * 1.3, 3.4], .08, '#23323a') + ball([x - d[0] * 1.3, y - d[1] * 1.3, 3.4], .12, soft('#23323a'), .1)
-    + stick([x, y, 1.15], [x + d[1] * .95, y - d[0] * .95, 1.0], .09, '#2a4e5c'));
+function handPump() {   // the pump of the series: grey cement, a stout column with two collars, a tilted head plate and a side spout, in a low round rim of muddy water
+  const f = frame(), p = f.pt(f.W / 2 + 6.5, f.L / 2 + 6.5), x = p[0], y = p[1], e = f.e1, n = f.nf, CC = '#bdb7a8', CD = '#9c968a', CL = '#d2ccbd';
+  const at = (a, b, z) => [x + e[0] * a + n[0] * b, y + e[1] * a + n[1] * b, z];
+  return obj(rect(x, y, 4.4, 4.4), 5, () => {
+    let g = lathe(x, y, [[1.75, 0], [1.75, .32], [1.45, .32]], '#b59a78', 24) + lathe(x, y, [[1.78, .3], [1.78, .36], [1.4, .36]], '#cfc6b2', 24)   // a brick rim with a concrete cap
+      + shape(atZ(circleXY(x, y, 1.45, 22), .24), '#8a846c', .1)                                                                                        // muddy water inside
+      + lathe(x, y, [[.75, .24], [.62, .5], [.3, .72]], CC, 16)                                                                                         // the sloping concrete foot
+      + lathe(x, y, [[.2, .7], [.2, 1.62]], CC, 14) + lathe(x, y, [[.27, .55], [.27, .66]], CD, 14) + lathe(x, y, [[.26, 1.0], [.26, 1.1]], CD, 14);   // column and its two collars
+    // the spout: a short horizontal pipe out over the water
+    g += stick(at(0, 0, 1.12), at(0, .9, 1.12), .07, CD) + stick(at(0, .85, 1.12), at(0, .95, 1.0), .06, CD);
+    // the head: a tilted cement plate (low at the front, higher behind) with a bolt
+    const Q = (a, b, z) => at(a, b, z), tl = [-.34, -.3, 1.82], tr = [.34, -.3, 1.82], br = [.34, .3, 1.62], bl = [-.34, .3, 1.62];
+    const top = [tl, tr, br, bl].map(q => Q(...q)), under = (d) => [tl, tr, br, bl].map(q => Q(q[0], q[1], q[2] - d));
+    g += shape([Q(-.34, .3, 1.62), Q(.34, .3, 1.62), Q(.34, .3, 1.5), Q(-.34, .3, 1.5)], CD, .12) + shape([Q(.34, -.3, 1.82), Q(.34, .3, 1.62), Q(.34, .3, 1.5), Q(.34, -.3, 1.7)], CD, .12)
+      + shape(top, CL, .14) + ball(Q(0, 0, 1.76), .045, soft('#6f6a5e'), .1);
+    return g;
+  });
 }
 const circleXY = (x, y, r, n) => Array.from({ length: n }, (_, i) => [x + Math.cos(i / n * 6.2832) * r, y + Math.sin(i / n * 6.2832) * r]);
-function tank() {
-  const o = frame().c, x = o[0] - 16.0, y = o[1] + 33.4, CR = '#e4d9a6', CD = '#c8bb86', TK = '#cfcabb', ST = '#6f6a5e', RL = '#4b4a46';
+function tank() {   // from photographs of the Mahodiya tank: a squat weathered drum with a ribbed lip and a roof hatch, a wide railed gallery, four slim round columns with ring beams, steel stairs
+  const o = frame().c, x = o[0] - 16.0, y = o[1] + 33.4, CR = '#e8dca4', CD = '#cbbd84', TK = '#dcd5b6', ST = '#4d463b', RL = '#7a7568', STEEL = '#8f8a7e';
   return obj(circleXY(x, y, 6.5, 16), 17, () => {
-    let g = shape(atZ(circleXY(x, y, 4.2, 18), .03), '#c9b995', .1);
-    const cols = [0, 1, 2, 3].map(i => [x + Math.cos(i * 1.5708 + .785) * 3.1, y + Math.sin(i * 1.5708 + .785) * 3.1]).sort((a, b) => depthOf([a[0], a[1], 0]) - depthOf([b[0], b[1], 0]));
-    for (const p of cols) g += prism(rect(p[0], p[1], .75, .75), 0, 9.2, CR, CD);
-    const C = cols.slice().sort((p, q) => Math.atan2(p[1] - y, p[0] - x) - Math.atan2(q[1] - y, q[0] - x));
-    for (const z of [3.4, 6.4]) for (let i = 0; i < 4; i++) g += stick([C[i][0], C[i][1], z], [C[(i + 1) % 4][0], C[(i + 1) % 4][1], z], .22, CD) + stick([C[i][0], C[i][1], z + .5], [C[(i + 1) % 4][0], C[(i + 1) % 4][1], z + .5], .12, CD);
-    // the gallery: a round floor with a railing, under the tank
-    g += lathe(x, y, [[1.6, 9.0], [4.5, 9.3], [4.5, 9.7]], CR, 28);
-    for (let i = 0; i < 20; i++) { const a = i / 20 * 6.2832; g += stick([x + Math.cos(a) * 4.45, y + Math.sin(a) * 4.45, 9.7], [x + Math.cos(a) * 4.45, y + Math.sin(a) * 4.45, 10.75], .05, RL); }
-    g += lathe(x, y, [[4.45, 10.75], [4.45, 10.8]], RL, 28) + lathe(x, y, [[4.45, 10.25], [4.45, 10.28]], RL, 28);
-    // the tank: weathered grey-white drum with dark streaks, a flat top and a vent
-    g += lathe(x, y, [[3.1, 9.7], [3.5, 10.1], [3.55, 14.3], [3.5, 14.6]], TK, 30);
-    for (let i = 0; i < 9; i++) { const a = i * .7 + .3; g += stick([x + Math.cos(a) * 3.56, y + Math.sin(a) * 3.56, 14.2], [x + Math.cos(a) * 3.56, y + Math.sin(a) * 3.56, 11.4 + (i % 3)], .09, ST); }
-    g += lathe(x, y, [[3.5, 14.6], [2.2, 14.9], [.2, 14.95]], '#bdb8a8', 24) + lathe(x, y, [[.6, 14.9], [.6, 15.5], [.2, 15.8]], '#8f8a7c', 12);
-    // the steel stairs: three flights, with landings and a handrail
-    const sx = x - 5.2, fl = [[y - 3.2, y + 3.2, 0, 3.1, 0], [y + 3.2, y - 3.2, 3.1, 6.2, 1.3], [y - 3.2, y + 3.2, 6.2, 9.3, 0]];
-    for (const [y0, y1, z0, z1, o] of fl) { const X = sx - o;
-      for (const dx of [-.45, .45]) g += stick([X + dx, y0, z0], [X + dx, y1, z1], .07, RL) + stick([X + dx, y0, z0 + 1], [X + dx, y1, z1 + 1], .05, RL);
-      for (let k = 0; k <= 9; k++) { const t = k / 9; g += stick([X - .45, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t], [X + .45, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t], .05, '#8d8a80'); } }
-    g += prism(rect(sx - .65, y + 3.2, 2, 1), 3.05, 3.2, '#8d8a80', '#a7a499') + prism(rect(sx - .65, y - 3.2, 2, 1), 6.15, 6.3, '#8d8a80', '#a7a499');
+    let g = shape(atZ(circleXY(x, y, 4.4, 18), .03), '#c9b995', .1);
+    const cp = [0, 1, 2, 3].map(i => [x + Math.cos(i * 1.5708 + .785) * 3.1, y + Math.sin(i * 1.5708 + .785) * 3.1]);
+    const cols = cp.slice().sort((a, b) => depthOf([a[0], a[1], 0]) - depthOf([b[0], b[1], 0]));
+    const C = cp.slice().sort((p, q) => Math.atan2(p[1] - y, p[0] - x) - Math.atan2(q[1] - y, q[0] - x));
+    for (const p of cols) g += lathe(p[0], p[1], [[.3, 0], [.3, .25], [.23, .3], [.23, 9.0], [.3, 9.1]], CR, 10);
+    for (const z of [3.2, 6.2]) for (let i = 0; i < 4; i++) g += stick([C[i][0], C[i][1], z], [C[(i + 1) % 4][0], C[(i + 1) % 4][1], z], .17, CD);
+    for (let i = 0; i < 4; i++) { const p = C[i], q = C[(i + 1) % 4]; g += stick([p[0], p[1], .4], [q[0], q[1], 3.1], .04, STEEL) + stick([q[0], q[1], .4], [p[0], p[1], 3.1], .04, STEEL); }
+    g += stick([C[1][0] * .9 + x * .1, C[1][1] * .9 + y * .1, .1], [C[1][0] * .9 + x * .1, C[1][1] * .9 + y * .1, 9.4], .09, ST);   // the inlet pipe up one column
+    // the gallery: a wide round floor, back railing, then the drum, then the front railing
+    g += lathe(x, y, [[1.6, 9.0], [4.15, 9.3], [4.15, 9.65]], CR, 30);
+    const post = (a, hi) => { const px = x + Math.cos(a) * 4.1, py = y + Math.sin(a) * 4.1; return stick([px, py, 9.65], [px, py, hi], .045, RL); };
+    const rail = (side) => { let r = ''; for (let i = 0; i < 26; i++) { const a = i / 26 * 6.2832; if (vis([Math.cos(a), Math.sin(a), 0]) === side) r += post(a, 10.7); }
+      for (const z of [10.2, 10.72]) { let pts = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * 6.2832; if (vis([Math.cos(a), Math.sin(a), 0]) === side) pts.push([x + Math.cos(a) * 4.1, y + Math.sin(a) * 4.1, z]); }
+        for (let i = 1; i < pts.length; i++) r += stick(pts[i - 1], pts[i], .035, RL); } return r; };
+    g += rail(false);
+    g += lathe(x, y, [[3.1, 9.65], [3.3, 9.9], [3.35, 14.0], [3.46, 14.1], [3.46, 14.45]], TK, 34);
+    for (let i = 0; i < 16; i++) { const a = i * .41 + .2; if (!vis([Math.cos(a), Math.sin(a), 0])) continue; const top = 14.0, len = 1.2 + (i * 7 % 5) * .75;
+      g += stick([x + Math.cos(a) * 3.38, y + Math.sin(a) * 3.38, top], [x + Math.cos(a) * 3.38, y + Math.sin(a) * 3.38, top - len], .1 + (i % 3) * .03, ST); }
+    g += lathe(x, y, [[3.46, 14.45], [2.5, 14.9], [.7, 15.1]], '#c9c3a8', 28) + lathe(x, y, [[.7, 15.05], [.7, 15.6], [.55, 15.7], [.1, 15.72]], '#a9a48f', 14);
+    g += rail(true);
+    // the roof ladder, up the drum's side
+    { const a = 4.2, lx = x + Math.cos(a) * 3.5, ly = y + Math.sin(a) * 3.5; if (vis([Math.cos(a), Math.sin(a), 0])) { g += stick([lx, ly, 9.7], [lx, ly, 14.9], .035, ST); for (let z = 10; z < 14.8; z += .45) g += stick([lx - .15, ly, z], [lx + .15, ly, z], .02, ST); } }
+    // the steel stairs: three flights with landings, cream stringers, dark handrails
+    const sx = x - 4.9, fl = [[y - 3.2, y + 3.2, 0, 3.1, 0], [y + 3.2, y - 3.2, 3.1, 6.2, 1.3], [y - 3.2, y + 3.2, 6.2, 9.3, 0]];
+    for (const [y0, y1, z0, z1, off] of fl) { const X = sx - off;
+      for (const dx of [-.5, .5]) g += stick([X + dx, y0, z0], [X + dx, y1, z1], .08, CD) + stick([X + dx, y0, z0 + 1.05], [X + dx, y1, z1 + 1.05], .04, ST);
+      for (let k = 0; k <= 10; k++) { const t = k / 10; g += stick([X - .5, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t], [X + .5, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t], .045, '#aaa597'); }
+      for (const t of [0, .5, 1]) for (const dx of [-.5, .5]) g += stick([X + dx, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t], [X + dx, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t + 1.05], .03, ST); }
+    g += prism(rect(sx - .65, y + 3.2, 2, 1.2), 3.05, 3.2, '#9c978a', '#b7b2a4') + prism(rect(sx - .65, y - 3.2, 2, 1.2), 6.15, 6.3, '#9c978a', '#b7b2a4');
+    g += stick([sx, y + 3.2, 9.3], [x - 4.1, y + 2.0, 9.4], .06, STEEL);   // the walkway from the last landing onto the gallery
     return g;
   });
 }
@@ -1445,11 +1468,125 @@ const LANDMARKS = [
   { name: 'Panchayat office', ids: ['w1068882296'], build: () => [office(), handPump(), flagPole()] },
   { name: 'Water tank', ids: [], build: () => [tank()] },
 ];
+// ---- the villagers: dress as seen in the series (white kurta and pyjama with a gamcha and sometimes a cap, checked shirts and trousers, sarees drawn over the head); no likenesses
+const PN_SAREE = ['#c8302a', '#e9a23a', '#d4477a', '#2f8a43', '#b8302a', '#e86a3a', '#d9602f'], PN_BORD = ['#f1d36a', '#fff0c8', '#2b2a6a', '#8c2a2a'], PN_CHK = ['#3f67a8', '#c78a2e', '#8a3f3a', '#5a7a4f', '#cbd3e0'];
+const pnPick = (l, id, m) => l[Math.floor(rnd2(id * m + .7) * l.length)];
+function pnLook(id) {
+  const r = rnd2(id * 1.7 + .3);
+  if (r < .34) return { kind: 'saree', cloth: pnPick(PN_SAREE, id, 2.1), border: pnPick(PN_BORD, id, 2.9), top: pnPick(PN_SAREE, id, 5.3), veil: true };
+  if (r < .52) return { kind: 'dhoti', cloth: '#f4f0e4', top: rnd2(id * 3.1) < .7 ? '#f4f0e4' : '#efe2c0', kurta: true, gamuchha: rnd2(id * 7.3) < .45, gam: rnd2(id * 8.1) < .5 ? '#3f8a52' : '#e0b43a', cap: rnd2(id * 4.3) < .35 };
+  if (r < .8) return { kind: 'pants', top: pnPick(PN_CHK, id, 3.3), check: '#232a3a', pants: pnPick(['#2f3a52', '#4a4a4a', '#5a4a3a', '#3f4a5e'], id, 3.9), pack: rnd2(id * 6.7) < .3 ? '#2c2f36' : null };
+  if (r < .9) return { kind: 'salwar', cloth: pnPick(PN_SAREE, id, 2.3), dupatta: pnPick(PN_BORD, id, 3.1), pants: '#f3eee4' };
+  return { kind: 'lungi', cloth: pnPick(['#4a6aa8', '#7a3a3a', '#3f7a52'], id, 2.2), top: '#e8e4d8', gamuchha: true };
+}
+// static figures: pose 'stand', 'sit' (on a seat of height seat) or 'squat'; d is the way they face
+function pnFig(x, y, z, d, pose, o) {
+  const n = [-d[1], d[0]], at = (fw, sd, zz) => [x + d[0] * fw + n[0] * sd, y + d[1] * fw + n[1] * sd, z + zz], L = [], pst = (a, b, r, col) => L.push({ a, b, r, col });
+  const skin = soft(o.skin || '#a8714c'), top = o.top || '#f4f0e4', pants = o.pants || '#f4f0e4', woman = !!o.saree;
+  let svg = '', head;
+  if (woman) {
+    const h = pose === 'squat' ? .65 : 1;
+    svg += stick([x, y, z + .05], [x, y, z + .82 * h], .27, o.saree) + stick([x, y, z + .05], [x, y, z + .12], .28, o.border || '#f1d36a') + stick([x, y, z + .82 * h], [x, y, z + 1.22 * h], .2, o.blouse || o.saree);
+    pst(at(.04, .15, 1.26 * h), at(.06, -.12, .88 * h), .09, o.saree);
+    head = at(0, 0, 1.4 * h);
+    svg += pfig(L) + ball(at(.04, 0, 1.36 * h), .15, skin, .2) + ball(at(-.03, 0, 1.42 * h), .17, soft(o.saree), .35);     // the head covered by the pallu, the face half hidden
+    if (o.pot) svg += ball(at(.1, .3, .95), .16, soft('#b5603a'), .3) + stick(at(.1, .3, 1.08), at(.1, .3, 1.14), .09, '#b5603a');
+    return svg;
+  }
+  const leg = (zk, fw, zf) => [[-1, 1].map(sd => [at(-.04, sd * .1, zk), at(fw, sd * .1, zf)])];
+  if (pose === 'sit') {
+    for (const sd of [-1, 1]) { pst(at(-.06, sd * .11, z0(o) + .02), at(.36, sd * .11, z0(o) + .02), .1, pants); pst(at(.36, sd * .11, z0(o) + .02), at(.4, sd * .11, .05), .09, pants); }
+    const hz = (o.seat || .5) + .03;
+    pst(at(-.05, 0, hz), at(-.05, 0, hz + .52), .23, top); pst(at(-.06, .27, hz + .46), at(.2, .2, hz + .12), .06, top); pst(at(-.06, -.27, hz + .46), at(.2, -.2, hz + .12), .06, top);
+    head = at(-.03, 0, hz + .7);
+  } else if (pose === 'squat') {
+    for (const sd of [-1, 1]) { pst(at(-.12, sd * .12, .26), at(.22, sd * .15, .5), .1, pants); pst(at(.22, sd * .15, .5), at(.28, sd * .15, .05), .09, pants); }
+    pst(at(-.1, 0, .32), at(.1, 0, .9), .23, top); pst(at(.06, .24, .84), at(.46, .17, .46), .06, top); pst(at(.06, -.24, .84), at(.46, -.17, .46), .06, top);
+    head = at(.16, 0, 1.08);
+  } else {
+    for (const sd of [-1, 1]) pst(at(0, sd * .1, .82), at(0, sd * .1, .05), .095, pants);
+    pst(at(0, 0, .78), at(0, 0, 1.3), .23, top); if (o.long) pst(at(0, 0, .78), at(0, 0, .55), .25, top);
+    pst(at(0, .27, 1.24), at(.04, .25, .76), .06, top); pst(at(0, -.27, 1.24), at(.04, -.25, .76), .06, top);
+    head = at(0, 0, 1.5);
+  }
+  if (o.pack) pst(at(-.26, 0, (head[2] - z) - .2), at(-.26, 0, (head[2] - z) - .62), .13, o.pack);
+  if (o.gam) pst(at(.03, .17, (head[2] - z) - .15), at(.08, .15, (head[2] - z) - .5), .05, o.gam);
+  L.sort((p, q) => depthOf([(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2, 0]) - depthOf([(q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, 0]));
+  svg += pfig(L) + ball(head, .2, skin, .5) + ball([head[0] - d[0] * .03, head[1] - d[1] * .03, head[2] + .08], .17, soft(o.hair || '#1f1b1a'), .2);
+  if (o.cap) svg += ball([head[0], head[1], head[2] + .1], .21, soft('#f4efe2'), .3);
+  return svg;
+}
+const z0 = o => (o.seat || .5);
 function CITY_EXTRA(t) {
-  indiaPatch();
-  const f = frame(), out = [];
-  for (const [u, v, i] of [[-2, f.L / 2 + 6, 1], [3.5, f.L / 2 + 1.2, 2], [-9, f.L / 2 + 5, 3], [8, f.L / 2 + 8, 4]]) { const p = f.pt(u, v); out.push(pilgrim(p[0], p[1], 0, 900 + i)); }
+  indiaPatch(); pedestrian = phuleraWalker;
+  const f = frame(), V = f.L / 2, out = [], P = (u, v) => f.pt(u, v), face = (ux, vx) => [f.e1[0] * ux + f.nf[0] * vx, f.e1[1] * ux + f.nf[1] * vx];
+  const item = (u, v, z, d, pose, o, h = 1.7) => { const p = P(u, v); out.push({ fp: rect(p[0], p[1], .6, .6), z0: z, z1: z + h, svg: pnFig(p[0], p[1], z, d, pose, o) }); };
+  const out0 = face(0, 1), back = face(0, -1);
+  // two men on the bench under the notice board (one in a striped shirt, one in a white kurta), a backpack between them
+  item(1.7, V + .75, 0, out0, 'sit', { seat: .6, top: '#cdd5e3', pants: '#2d3446' });
+  item(3.0, V + .75, 0, out0, 'sit', { seat: .6, top: '#f4f0e4', pants: '#f4f0e4', cap: true });
+  { const p = P(2.35, V + .72); out.push({ fp: rect(p[0], p[1], .5, .5), z0: .6, z1: 1.2, svg: stick([p[0], p[1], .7], [p[0], p[1], 1.1], .2, '#2c2f36') + stick([p[0], p[1], 1.1], [p[0], p[1], 1.14], .21, '#4a4f5c') }); }
+  // a man crouching at the hand pump to wash, a woman waiting beside it with a brass pot
+  item(f.W / 2 + 6.5, V + 6.5 + 1.25, .36, back, 'squat', { top: '#f4f0e4', pants: '#f4f0e4', skin: '#8e5c3c' }, 1.3);
+  item(f.W / 2 + 4.9, V + 5.7, 0, face(1, 0), 'stand', { saree: '#c8302a', border: '#f1d36a', pot: true });
+  // a man in a checked shirt standing talking by the flagpole, and a woman in green
+  item(-1.4, V + 6.0, 0, face(1, .2), 'stand', { top: '#3f67a8', pants: '#3a465e' });
+  item(-.2, V + 6.2, 0, face(-1, 0), 'stand', { saree: '#2f8a43', border: '#fff0c8' });
+  // two men sitting on the step at the foot of the water tank
+  { const o = frame().c, tx = o[0] - 16.0, ty = o[1] + 33.4;
+    for (const [dx, dy, top, cap] of [[1.2, -4.0, '#f4f0e4', true], [-.1, -4.15, '#7a8a5a', false]]) out.push({ fp: rect(tx + dx, ty + dy, .6, .6), z0: .35, z1: 1.9, svg: pnFig(tx + dx, ty + dy, .0, [0, -1], 'sit', { seat: .4, top, pants: '#f4f0e4', cap, gam: cap ? '#3f8a52' : null }) });
+    out.push({ fp: rect(tx + .5, ty - 4.3, 3.4, .7), z0: 0, z1: .4, svg: prism(rect(tx + .5, ty - 4.3, 3.4, .7), 0, .4, '#b8b0a0', '#d0c9b9') }); }
   return out;
+}
+
+const PN_WALKER_NOTE = 'phuleraWalker is generated from indianWalker by make.sh';
+
+function phuleraWalker(pd_, t) {
+  const L = [], pst = (a, b, r, col) => L.push({ a, b, r, col });
+  const [x, y] = pd_.p, d = pd_.d, s = pd_.walked || 0, h = pd_.tall, n = [-d[1], d[0]];
+  const ph = s * 2.4, sw = Math.sin(ph) * .26, bob = Math.abs(Math.cos(ph)) * .04, lk = pnLook(pd_.id || 0);
+  const at = (fwd, side, z) => [x + d[0] * fwd + n[0] * side, y + d[1] * fwd + n[1] * side, z];
+  pedShadow(x, y, 0);
+  let svg = '';
+  const skirt = (z0, r0, z1, r1, col, sway) => sloft(ring3(at, sway, z0, r0), ring3(at, 0, z1, r1), jtsh(col));
+  const legs = [[sw, .1], [-sw, -.1]].sort((p, q) => depthOf(at(0, p[1], 0)) - depthOf(at(0, q[1], 0)));
+  const armL = at(-sw * .8, .26, .98 * h + bob), armR = at(sw * .8, -.26, .98 * h + bob);
+  const arms = [[armL, .26], [armR, -.26]].sort((p, q) => depthOf(p[0]) - depthOf(q[0]));
+  const bareArm = ([hand, sd]) => pst(at(0, sd, 1.3 * h + bob), hand, .055, pd_.skin.l);
+  if (lk.kind === 'saree') {
+    svg += skirt(.03, .26, .93 * h + bob, .16, lk.cloth, sw * .06) + skirt(.03, .265, .15, .25, lk.border, sw * .06);
+    bareArm(arms[0]); pst(at(0, 0, .92 * h + bob), at(0, 0, 1.3 * h + bob), .2, lk.top);
+    pst(at(.03, .14, 1.36 * h + bob), at(.05, -.12, .93 * h + bob), .09, lk.cloth);          // the pallu across the front
+    pst(at(-.1, .12, 1.36 * h + bob), at(-.14, .1, .85 * h + bob), .075, lk.cloth);           // and falling behind
+    bareArm(arms[1]);
+  } else if (lk.kind === 'salwar') {
+    for (const [fw, sd] of legs) pst(at(0, sd, .7 * h + bob), at(fw, sd, .06), .1, lk.pants);
+    bareArm(arms[0]); pst(at(0, 0, .62 * h + bob), at(0, 0, 1.3 * h + bob), .23, lk.cloth);
+    pst(at(-.05, .2, 1.34 * h + bob), at(-.05, -.2, 1.34 * h + bob), .06, lk.dupatta); pst(at(-.12, .18, 1.32 * h + bob), at(-.16, .16, .8 * h + bob), .055, lk.dupatta);
+    bareArm(arms[1]);
+  } else {
+    if (lk.kind === 'dhoti') for (const [fw, sd] of legs) { pst(at(0, sd * .9, .8 * h + bob), at(fw * .8, sd, .16), .115, lk.cloth); pst(at(fw * .8, sd, .16), at(fw, sd, .04), .05, pd_.skin.l); }
+    else if (lk.kind === 'lungi') { svg += skirt(.06, .19, .9 * h + bob, .16, lk.cloth, sw * .05); if (UPX < .25) svg += skirt(.45, .18, .5, .175, '#f3eee4', sw * .03); }
+    else for (const [fw, sd] of legs) pst(at(0, sd, .78 * h + bob), at(fw, sd, .05), .1, lk.pants);
+    bareArm(arms[0]);
+    pst(at(0, 0, (lk.kurta ? .62 : .86) * h + bob), at(0, 0, 1.3 * h + bob), lk.kurta ? .24 : .23, lk.top);
+    if (lk.gamuchha) pst(at(.04, .16, 1.36 * h + bob), at(.1, .14, 1.02 * h + bob), .05, '#c8302a');
+    bareArm(arms[1]);
+  }
+  if (lk.check) { pst(at(.02, .13, 1.27 * h + bob), at(.02, .13, .9 * h + bob), .022, lk.check); pst(at(.02, -.13, 1.27 * h + bob), at(.02, -.13, .9 * h + bob), .022, lk.check); }
+  if (lk.pack) pst(at(-.22, 0, 1.2 * h + bob), at(-.22, 0, .82 * h + bob), .13, lk.pack);
+  if (lk.gam) pst(at(.04, .16, 1.36 * h + bob), at(.1, .14, 1.0 * h + bob), .05, lk.gam);
+  svg += pfig(L);
+  svg += ball([x, y, 1.6 * h + bob], .21, pd_.skin, .5);
+  const [HX, HY] = P(x, y, 1.62 * h + bob), R = .215 * CAM_K;
+  svg += headTop(HX, HY, R, pd_.hair, null);
+  if (lk.veil) svg += ball(at(-.03, 0, 1.64 * h + bob), .235, soft(lk.cloth), .35) + ball(at(.1, 0, 1.58 * h + bob), .1, pd_.skin, .1); else if (lk.kind === 'saree' || lk.kind === 'salwar') svg += ball(at(-.17, 0, 1.6 * h + bob), .1, soft('#1f1b1a'), .2);
+  if (lk.cap) svg += ball(at(0, 0, 1.78 * h + bob), .2, soft('#f4efe2'), .3);   // hair bun
+  if (pd_.umb) {
+    const zc = 2.08 * h + bob, ring = (r, z) => Array.from({ length: 12 }, (_, k) => [x + Math.cos(k * Math.PI / 6) * r, y + Math.sin(k * Math.PI / 6) * r, z]);
+    svg += pstick(at(.12, -.18, 1.2 * h + bob), [x, y, zc + .2], .03, '#3a3540') + shape(ring(.8, zc - .08), pd_.umb.m, .45) + shape(ring(.48, zc + .16), pd_.umb.l, 0);
+  }
+  return { fp: sq(x, y, .35), z1: pd_.umb ? 2.9 : 2.3, svg };
 }
 
 </script>

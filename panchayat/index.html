@@ -2734,16 +2734,22 @@ selectSeason(season);setPlay(playing);requestAnimationFrame(tick);
 #pnSound.on .pnBars{display:flex}#pnSound.on .pnNote{display:none}
 .pnBars i{width:3px;background:#2b1e16;border-radius:2px;animation:pnb 1s ease-in-out infinite}.pnBars i:nth-child(2){animation-delay:.25s}.pnBars i:nth-child(3){animation-delay:.5s}
 @keyframes pnb{0%,100%{height:4px}50%{height:15px}}@media(prefers-reduced-motion:reduce){.pnBars i{animation:none;height:10px}}
+#pnGate{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(43,30,22,.55);backdrop-filter:blur(3px);cursor:pointer}
+#pnGate.show{display:flex}#pnGate .c{background:#fbf3e4;border:1px solid rgba(233,178,58,.6);border-radius:22px;padding:28px 34px;text-align:center;box-shadow:0 24px 60px rgba(30,18,10,.5);max-width:86vw}
+#pnGate h2{font:600 34px/1.1 Georgia,serif;margin:0 0 6px;color:#2b1e16}#pnGate p{margin:0 0 18px;color:#6b5a48;font:14px/1.4 var(--sans,system-ui,sans-serif)}
+#pnGate button{border:0;border-radius:999px;background:#e9a23a;color:#2b1e16;font:700 15px var(--sans,system-ui,sans-serif);padding:13px 26px;cursor:pointer;box-shadow:0 8px 20px rgba(233,162,58,.45)}
 #pnSound .pnT small{display:block;font-weight:400;color:#e9b23a;font-size:10px;margin-top:3px}
 @media(max-width:760px){#pnSound{bottom:84px;right:12px;padding-right:12px}#pnSound .pnT small{display:none}}</style>
+<div id="pnGate" role="dialog" aria-label="Enter Phulera"><div class="c"><h2>Phulera</h2><p>A tiny map of the panchayat office, with music.</p><button type="button">&#9654; Enter</button></div></div>
 <audio id="pnMusic" src="/audio/panchayat-title.mp3" loop preload="auto"></audio>
 <button id="pnSound" type="button" aria-label="Music on or off" title="Music: Panchayat Title (Instrumental), Anurag Saikia"><span class="pnI"><svg class="pnNote" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l10-2v12a3 3 0 1 1-2-2.8V7.6L11 8.8V18a3 3 0 1 1-2-2.8z"/></svg><span class="pnBars"><i></i><i></i><i></i></span></span><span class="pnT"><span id="pnL">Music</span><small>Panchayat Title</small></span></button>
-<script>(function(){var a=document.getElementById("pnMusic"),b=document.getElementById("pnSound"),L=document.getElementById("pnL"),KEY="pnMusic",off=false,armed=false;
+<script>(function(){var a=document.getElementById("pnMusic"),b=document.getElementById("pnSound"),L=document.getElementById("pnL"),G=document.getElementById("pnGate"),KEY="pnMusic",off=false,armed=false;
 try{off=localStorage.getItem(KEY)==="off"}catch(e){}
 function ui(){var on=!a.paused;b.classList.toggle("on",on);L.textContent=on?"Music on":"Music off"}
 function play(){a.volume=.55;var p=a.play();if(p&&p.then)p.then(ui,function(){arm()});else ui()}
-function arm(){if(armed||off)return;armed=true;L.textContent="Tap for music";["pointerdown","keydown","touchend"].forEach(function(t){window.addEventListener(t,go,true)})}
-function go(e){if(e.target&&e.target.closest&&e.target.closest("#pnSound"))return;["pointerdown","keydown","touchend"].forEach(function(t){window.removeEventListener(t,go,true)});armed=false;if(!off)play()}
+function arm(){if(armed||off)return;armed=true;L.textContent="Tap for music";G.classList.add("show");["pointerdown","keydown","touchend"].forEach(function(t){window.addEventListener(t,go,true)})}
+function go(e){["pointerdown","keydown","touchend"].forEach(function(t){window.removeEventListener(t,go,true)});armed=false;G.classList.remove("show");if(!off)play()}
+G.addEventListener("click",go);
 b.onclick=function(){if(a.paused){off=false;try{localStorage.removeItem(KEY)}catch(e){}play()}else{off=true;try{localStorage.setItem(KEY,"off")}catch(e){}a.pause();ui()}};
 a.addEventListener("play",ui);a.addEventListener("pause",ui);
 document.addEventListener("visibilitychange",function(){if(document.hidden){a.pause()}else if(!off&&armed===false)play()});

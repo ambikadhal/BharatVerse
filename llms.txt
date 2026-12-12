@@ -3,24 +3,24 @@
 > Interactive hand-drawn 3D maps of India’s heritage temples, with sourced visitor guides. Facts on the guides come from named sources; where we could not confirm something the page says so. An independent project, not run by any temple administration.
 
 ## Maps
-- [Shree Jagannath Temple, Puri](https://anokhabharat.com/puri/): Explore an interactive, hand-drawn 3D-style map of Shree Jagannath Temple, Puri: Singha Dwara, Baisi Pahacha, Bada Danda, the heritage corridor and Rath Yatra.
-- [Konark Sun Temple](https://anokhabharat.com/konark/): Explore an interactive, hand-drawn 3D-style map of the Konark Sun Temple, Odisha: the stone chariot, its 24 wheels, the Jagamohana, Nata Mandir and Magha Saptami.
-- [Ram Mandir, Ayodhya](https://anokhabharat.com/ayodhya/): Explore an interactive, hand-drawn 3D-style map of Shri Ram Janmabhoomi Mandir, Ayodhya: the shikhara, mandapas, parkota, shrines and Deepotsav.
-- [Kashi Vishwanath and Dashashwamedh Ghat, Varanasi](https://anokhabharat.com/varanasi/): Explore an interactive, hand-drawn 3D-style map of Varanasi: the Kashi Vishwanath Temple and Dham, Dashashwamedh Ghat, Man Mandir and the ghats of the Ganga, with Dev Deepawali.
-- [Lingaraj Temple, Bhubaneswar](https://anokhabharat.com/lingaraj/): Explore an interactive, hand-drawn 3D-style map of Lingaraj Temple, Bhubaneswar: the sanctum tower, jagamohana, compound wall, three gates, two ponds and Maha Shivaratri.
-- [Golden Temple, Amritsar](https://anokhabharat.com/amritsar/): Explore an interactive, hand-drawn 3D-style map of the Golden Temple (Harmandir Sahib), Amritsar: the sanctum in the sarovar, the causeway, Akal Takht, galleries and Bandi Chhor Divas.
-- [Meenakshi Amman Temple, Madurai](https://anokhabharat.com/madurai/): Explore an interactive, hand-drawn 3D-style map of the Meenakshi Amman Temple, Madurai: the four gopurams, the golden shrine towers, the Potramarai tank, the thousand-pillar hall and Chithirai Thiruvizha.
-- [Gram panchayat office, Mahodiya (Phulera in the series Panchayat)](https://anokhabharat.com/panchayat/): Where is the Phulera panchayat office? The series Panchayat is filmed at Mahodiya, near Sehore, Madhya Pradesh. See the office, water tank and hand pump on a 3D map.
+- [Shree Jagannath Temple, Puri](https://anokhabharat.com/puri/): Explore a hand-drawn 3D map of Shree Jagannath Temple, Puri: Singha Dwara, Baisi Pahacha, Bada Danda, the Heritage Corridor and Rath Yatra.
+- [Konark Sun Temple](https://anokhabharat.com/konark/): Explore a hand-drawn 3D map of the Konark Sun Temple, Odisha: the stone chariot, its 24 wheels, the Jagamohana, Nata Mandir and Magha Saptami.
+- [Ram Mandir, Ayodhya](https://anokhabharat.com/ayodhya/): Explore a hand-drawn 3D map of Shri Ram Janmabhoomi Mandir, Ayodhya: the shikhara, mandapas, parkota, shrines and Deepotsav lamps.
+- [Kashi Vishwanath and Dashashwamedh Ghat, Varanasi](https://anokhabharat.com/varanasi/): Explore a hand-drawn 3D map of Varanasi: Kashi Vishwanath Dham, Dashashwamedh Ghat, Man Mandir, the ghats of the Ganga and Dev Deepawali.
+- [Lingaraj Temple, Bhubaneswar](https://anokhabharat.com/lingaraj/): Explore a hand-drawn 3D map of Lingaraj Temple, Bhubaneswar: the sanctum tower, halls, compound wall, gates, two ponds and Maha Shivaratri.
+- [Golden Temple, Amritsar](https://anokhabharat.com/amritsar/): Explore a hand-drawn 3D map of the Golden Temple (Harmandir Sahib), Amritsar: the sanctum, causeway, Akal Takht, sarovar and Bandi Chhor Divas.
+- [Meenakshi Amman Temple, Madurai](https://anokhabharat.com/madurai/): Explore a hand-drawn 3D map of the Meenakshi Amman Temple, Madurai: four gopurams, golden shrine towers, Potramarai tank and Chithirai festival.
+- [Gram panchayat office, Mahodiya (Phulera in the series Panchayat)](https://anokhabharat.com/panchayat/): Where is the Phulera panchayat office? Panchayat is filmed at Mahodiya, near Sehore, Madhya Pradesh. See the office, water tank and hand pump on a 3D map.
 
 ## Visitor guides
-- [Jagannath Temple, Puri: visitor guide](https://anokhabharat.com/puri-temple-guide/): Plan a visit to Shree Jagannath Temple, Puri: darshan timings, what not to carry, dress, Mahaprasad, flag change and how to reach, with sources.
+- [Jagannath Temple, Puri: visitor guide](https://anokhabharat.com/puri-temple-guide/): Visit Shree Jagannath Temple, Puri: darshan and ritual timings, VIP darshan, what not to carry, dress, Mahaprasad and how to reach, with sources.
 - [Puri Rath Yatra 2027: dates, chariots and route](https://anokhabharat.com/rath-yatra-2027/): Puri Rath Yatra 2027 is reported for Monday, 5 July. Bahuda Yatra and Suna Besha dates, the three chariots, the route to Gundicha Temple and tips.
-- [Konark Sun Temple: visitor guide](https://anokhabharat.com/konark-temple-guide/): Plan a visit to the Konark Sun Temple: opening hours, light and sound show timings, how to reach from Puri and Bhubaneswar, history and festivals.
-- [Ram Mandir, Ayodhya: visitor guide](https://anokhabharat.com/ayodhya-temple-guide/): Plan a visit to Shri Ram Janmabhoomi Mandir, Ayodhya: reported darshan hours, what not to carry, how to reach and Deepotsav.
-- [Kashi Vishwanath and the ghats, Varanasi: visitor guide](https://anokhabharat.com/varanasi-guide/): Plan a visit to Kashi Vishwanath Temple and Dashashwamedh Ghat, Varanasi: what to check before you go, the evening Ganga Aarti, how to reach and Dev Deepawali.
-- [Lingaraj Temple, Bhubaneswar: visitor guide](https://anokhabharat.com/lingaraj-temple-guide/): Plan a visit to the Lingaraj Temple, Bhubaneswar: darshan timings, who may enter, the viewing platform, Maha Shivaratri, Chandan Yatra and how to reach, with sources.
-- [Golden Temple (Harmandir Sahib), Amritsar: visitor guide](https://anokhabharat.com/golden-temple-guide/): Plan a visit to the Golden Temple (Harmandir Sahib), Amritsar: opening hours, daily Palki Sahib timings, head covering, langar and free stay, with sources.
-- [Meenakshi Amman Temple, Madurai: visitor guide](https://anokhabharat.com/madurai-temple-guide/): Plan a visit to the Meenakshi Amman Temple, Madurai: darshan timings, the four gopurams, the Golden Lotus Tank, the Chithirai Thiruvizha and how to reach, with sources.
+- [Konark Sun Temple: visitor guide](https://anokhabharat.com/konark-temple-guide/): Visit the Konark Sun Temple: ticket prices, opening hours, light and sound show times, nearest railway station and how to reach from Puri.
+- [Ram Mandir, Ayodhya: visitor guide](https://anokhabharat.com/ayodhya-temple-guide/): Visit Shri Ram Janmabhoomi Mandir, Ayodhya: reported darshan and aarti timings, passes, nearest station, what not to carry and Deepotsav.
+- [Kashi Vishwanath and the ghats, Varanasi: visitor guide](https://anokhabharat.com/varanasi-guide/): Visit Kashi Vishwanath Temple and Dashashwamedh Ghat, Varanasi: what to check before you go, the evening Ganga Aarti, how to reach and Dev Deepawali.
+- [Lingaraj Temple, Bhubaneswar: visitor guide](https://anokhabharat.com/lingaraj-temple-guide/): Visit the Lingaraj Temple, Bhubaneswar: darshan timings, who may enter, the viewing platform, Maha Shivaratri, Chandan Yatra and how to reach.
+- [Golden Temple (Harmandir Sahib), Amritsar: visitor guide](https://anokhabharat.com/golden-temple-guide/): Visit the Golden Temple (Harmandir Sahib), Amritsar: opening hours, head covering, free langar and free stay for pilgrims, with sources.
+- [Meenakshi Amman Temple, Madurai: visitor guide](https://anokhabharat.com/madurai-temple-guide/): Visit the Meenakshi Amman Temple, Madurai: darshan timings, the four gopurams, the Golden Lotus Tank and the Chithirai Thiruvizha, with sources.
 
 ## About
 - [About](https://anokhabharat.com/about/): what the project is and who the drawing kit is by.

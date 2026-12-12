@@ -154,4 +154,8 @@ var a=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 d.querySelectorAll(".reveal").forEach(function(e){a.observe(e)});
 var b=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");b.unobserve(e.target)}})},{rootMargin:"0px 0px -40% 0px"});
 d.querySelectorAll(".tagline .w").forEach(function(e){b.observe(e)});
-})();</script></body></html>
+})();</script><!--ev--><script>(function(){var w=window;w.dataLayer=w.dataLayer||[];function gtag(){w.dataLayer.push(arguments)}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
+var m=h.match(/^\/(puri|konark|ayodhya|varanasi|lingaraj|amritsar|madurai|panchayat)\/$/);if(m){try{gtag("event","home_map_click",{destination:m[1]})}catch(x){}return}
+var g=h.match(/^\/([a-z-]+-guide|rath-yatra-2027)\/$/);if(g){try{gtag("event","home_guide_click",{destination:g[1]})}catch(x){}}},true);
+})();</script><!--/ev--></body></html>

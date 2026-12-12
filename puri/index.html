@@ -3382,5 +3382,19 @@ function set(o){b.setAttribute("aria-expanded",o);s.classList.toggle("open",o);s
 b.addEventListener("click",function(e){e.stopPropagation();set(b.getAttribute("aria-expanded")!=="true")});
 document.addEventListener("click",function(e){if(!s.contains(e.target))set(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){set(false);b.focus()}});
-window.addEventListener("resize",function(){if(innerWidth>760)set(false)});})();</script><!--/pm--></body></html>
+window.addEventListener("resize",function(){if(innerWidth>760)set(false)});})();</script><!--/pm--><!--ev--><script>(function(){var w=window;w.dataLayer=w.dataLayer||[];function gtag(){w.dataLayer.push(arguments)}
+var place=(location.pathname.split("/").filter(Boolean)[0]||"home");
+function send(n,p){p=p||{};p.place=place;try{gtag("event",n,p)}catch(e){}}
+function txt(el){return((el&&(el.getAttribute("aria-label")||el.textContent))||"").replace(/\s+/g," ").trim().slice(0,60)}
+var engaged=false,stage=document.getElementById("stage");
+if(stage)stage.addEventListener("pointerdown",function(){if(!engaged){engaged=true;send("map_engaged")}},{passive:true});
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var el;
+if(el=t.closest("#chips .chip"))return send("map_season",{season:el.getAttribute("data-s")||txt(el)});
+if(el=t.closest(".fest-box .chip,#snow"))return send("map_occasion",{occasion:txt(el)});
+if(el=t.closest("#views button"))return send("map_view",{view_name:txt(el)});
+if(el=t.closest("#keyBody .row"))return send("map_legend",{feature:txt(el).replace(/^Fly to /,"")});
+if(el=t.closest("#notesBtn"))return send("map_notes");
+if(el=t.closest(".guide-links a"))return send("guide_open",{destination:(el.getAttribute("href")||"").replace(/\.\.\/|\//g,"")});
+if(el=t.closest(".city-nav a,.pm-sheet a"))return send("map_place",{destination:(el.getAttribute("href")||"").replace(/\.\.\/|\//g,"")||"all"})},true);
+})();</script><!--/ev--></body></html>
 

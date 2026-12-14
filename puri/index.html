@@ -3157,7 +3157,7 @@ const link=(label,url)=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopene
 
 /* ---------- the place ---------- */
 const size=Math.round(META.size),fmt=(v,p,n)=>Math.abs(v).toFixed(5)+'° '+(v>=0?p:n);
-document.title="Jagannath Temple Puri 3D Map: Bada Danda & Rath Yatra | Anokha Bharat";
+document.title="Jagannath Temple Puri 3D Map | Anokha Bharat";
 $('cityName').textContent=CITY.name;$('placeTab').textContent=CITY.name;
 document.querySelector('.stamp-line span').textContent=CITY.region||'';
 const flag=document.querySelector('.flag');
@@ -3396,5 +3396,5 @@ if(el=t.closest("#keyBody .row"))return send("map_legend",{feature:txt(el).repla
 if(el=t.closest("#notesBtn"))return send("map_notes");
 if(el=t.closest(".guide-links a"))return send("guide_open",{destination:(el.getAttribute("href")||"").replace(/\.\.\/|\//g,"")});
 if(el=t.closest(".city-nav a,.pm-sheet a"))return send("map_place",{destination:(el.getAttribute("href")||"").replace(/\.\.\/|\//g,"")||"all"})},true);
-})();</script><!--/ev--></body></html>
+})();</script><!--/ev--><!--vf--><script>(function(){var F={"raths":"rath"},sv=window.setView;if(typeof sv!=="function")return;window.setView=function(v){sv(v);if(F[v]){selectSeason(F[v]);var c=document.getElementById("festChip");if(c)c.setAttribute("aria-pressed","true")}}})();</script><!--/vf--></body></html>
 

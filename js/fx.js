@@ -34,6 +34,27 @@ if(fr&&matchMedia("(hover:hover)").matches){
   fr.addEventListener("pointermove",function(e){var r=fr.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*6);rx(-((e.clientY-r.top)/r.height-.5)*5)});
   fr.addEventListener("pointerleave",function(){rx(0);ry(0)});
 }
+
+// hero entrance: the pre-hide class is set by a tiny inline script before first paint (see PRE)
+var root=d.documentElement;
+if(root.classList.contains("fxp")){
+  var order=[".hero h1",".hero .lead",".hero .cta",".hero .proof",".hero .stat",".hero .frame"],tl=gsap.timeline({defaults:{ease:"power3.out"}});
+  order.forEach(function(sel){var els=$$(sel);if(!els.length)return;gsap.set(els,{opacity:0,y:sel===".hero .frame"?60:28,scale:sel===".hero .frame"?.96:1})});
+  root.classList.remove("fxp");
+  tl.to(".hero h1",{opacity:1,y:0,duration:.9},0)
+    .to(".hero .lead",{opacity:1,y:0,duration:.8},.45).to(".hero .cta",{opacity:1,y:0,duration:.7},.6)
+    .to(".hero .proof",{opacity:1,y:0,duration:.7},.7).to(".hero .stat",{opacity:1,y:0,duration:.7,stagger:.12},.8)
+    .to(".hero .frame",{opacity:1,y:0,scale:1,duration:1.1,ease:"power3.out",clearProps:"transform"},.9);
+}
+// the place ribbon speeds up while you scroll
+var mq=$(".mq"),mqa=mq&&mq.getAnimations?mq.getAnimations()[0]:null,rate=1;
+// glow that follows the pointer on cards
+if(matchMedia("(hover:hover)").matches){
+  $$(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+  $$(".cta a").forEach(function(b){var bx=gsap.quickTo(b,"x",{duration:.5,ease:"power3.out"}),by=gsap.quickTo(b,"y",{duration:.5,ease:"power3.out"});
+    b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();bx((e.clientX-r.left-r.width/2)*.25);by((e.clientY-r.top-r.height/2)*.35)});
+    b.addEventListener("pointerleave",function(){bx(0);by(0)})});
+}
 var cardImgs=$$(".card img");
 function frame(sc){
   var max=d.documentElement.scrollHeight-innerHeight;
@@ -45,5 +66,5 @@ function frame(sc){
     var k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform="scale(1.12) translateY("+(k*-14).toFixed(1)+"px)"});
   if(spy.length)spyNow();
 }
-lenis.on("scroll",function(e){frame(e.scroll)});frame(scrollY);
+lenis.on("scroll",function(e){frame(e.scroll);if(mqa){rate+=((1+Math.min(6,Math.abs(e.velocity)*.6))-rate)*.15;mqa.playbackRate=rate}});frame(scrollY);
 })();

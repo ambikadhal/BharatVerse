@@ -38,13 +38,11 @@ if(fr&&matchMedia("(hover:hover)").matches){
 // hero entrance: the pre-hide class is set by a tiny inline script before first paint (see PRE)
 var root=d.documentElement;
 if(root.classList.contains("fxp")){
-  var order=[".hero h1",".hero .lead",".hero .cta",".hero .proof",".hero .stat",".hero .frame"],tl=gsap.timeline({defaults:{ease:"power3.out"}});
-  order.forEach(function(sel){var els=$$(sel);if(!els.length)return;gsap.set(els,{opacity:0,y:sel===".hero .frame"?60:28,scale:sel===".hero .frame"?.96:1})});
+  var order=[".hero .lead",".hero .cta",".hero .proof",".hero .stat"],tl=gsap.timeline({defaults:{ease:"power3.out"}});
+  order.forEach(function(sel){var els=$$(sel);if(!els.length)return;gsap.set(els,{opacity:0,y:28})});
   root.classList.remove("fxp");
-  tl.to(".hero h1",{opacity:1,y:0,duration:.9},0)
-    .to(".hero .lead",{opacity:1,y:0,duration:.8},.45).to(".hero .cta",{opacity:1,y:0,duration:.7},.6)
-    .to(".hero .proof",{opacity:1,y:0,duration:.7},.7).to(".hero .stat",{opacity:1,y:0,duration:.7,stagger:.12},.8)
-    .to(".hero .frame",{opacity:1,y:0,scale:1,duration:1.1,ease:"power3.out",clearProps:"transform"},.9);
+  tl.to(".hero .lead",{opacity:1,y:0,duration:.6},0).to(".hero .cta",{opacity:1,y:0,duration:.6},.12)
+    .to(".hero .proof",{opacity:1,y:0,duration:.6},.22).to(".hero .stat",{opacity:1,y:0,duration:.6,stagger:.08},.3);
 }
 // the place ribbon speeds up while you scroll
 var mq=$(".mq"),mqa=mq&&mq.getAnimations?mq.getAnimations()[0]:null,rate=1;

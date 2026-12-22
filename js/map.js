@@ -27,4 +27,28 @@ if(views&&area){
   if(window.ResizeObserver)new ResizeObserver(place).observe(views);
   new MutationObserver(place).observe(views,{childList:true});setTimeout(place,600);place();
 }
+// a highlight that glides to the chosen camera view
+if(views){
+  var pill=d.createElement("span");pill.className="mu-pill";pill.setAttribute("aria-hidden","true");
+  var glide=function(){var on=views.querySelector('.vbtn[aria-pressed="true"]');
+    if(!on||!on.offsetWidth){views.classList.remove("mu-glide");pill.hidden=true;return}
+    if(pill.parentNode!==views)views.appendChild(pill);pill.hidden=false;
+    pill.style.width=on.offsetWidth+"px";pill.style.height=on.offsetHeight+"px";pill.style.translate=on.offsetLeft+"px "+on.offsetTop+"px";views.classList.add("mu-glide")};
+  new MutationObserver(glide).observe(views,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-pressed"]});
+  if(window.ResizeObserver)new ResizeObserver(glide).observe(views);
+  glide();
+}
+// cross-fade the drawing when the season or festival changes: keep a picture of the old scene on top and let it go
+var fig=d.getElementById("fig");
+if(fig&&fig.getContext){
+  d.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".chip");
+    if(!c||c.getAttribute("aria-pressed")==="true"&&c.id!=="festChip"||!fig.width)return;
+    var old=d.querySelector(".mu-fade");if(old)old.remove();
+    var o=d.createElement("canvas");o.className="mu-fade";o.setAttribute("aria-hidden","true");o.width=fig.width;o.height=fig.height;
+    try{o.getContext("2d").drawImage(fig,0,0)}catch(err){return}
+    o.style.left=fig.offsetLeft+"px";o.style.top=fig.offsetTop+"px";o.style.width=fig.offsetWidth+"px";o.style.height=fig.offsetHeight+"px";
+    fig.parentNode.insertBefore(o,fig.nextSibling);
+    setTimeout(function(){o.style.opacity="0"},60);setTimeout(function(){o.remove()},1100);
+  },true);
+}
 })();

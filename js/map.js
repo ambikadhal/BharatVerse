@@ -38,6 +38,32 @@ if(views){
   if(window.ResizeObserver)new ResizeObserver(glide).observe(views);
   glide();
 }
+// a guided tour through the camera views, a way on to the next place, and petals for the festival
+var stage=d.querySelector(".stage"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(stage&&views){
+  var places=[["puri","Puri"],["konark","Konark"],["ayodhya","Ayodhya"],["varanasi","Varanasi"],["lingaraj","Bhubaneswar"],["amritsar","Amritsar"],["madurai","Madurai"],["somnath","Somnath"],["hampi","Hampi"]];
+  var slug=location.pathname.split("/").filter(Boolean)[0]||"",at=places.map(function(p){return p[0]}).indexOf(slug),nx=places[(at+1)%places.length];
+  var dock=d.createElement("div");dock.className="mu-dock";dock.hidden=true;
+  var tour=d.createElement("button");tour.type="button";tour.className="mu-tour";tour.setAttribute("aria-pressed","false");
+  var next=d.createElement("a");next.className="mu-next";next.href="/"+nx[0]+"/";
+  next.innerHTML='<img src="/cards/'+nx[0]+'.jpg" alt="" width="84" height="56"><span><small>Next place</small>'+nx[1]+' &#8250;</span>';
+  dock.appendChild(tour);dock.appendChild(next);stage.appendChild(dock);
+  var timer=0,step=0;
+  var label=function(t,sub){tour.innerHTML='<i aria-hidden="true"></i><span>'+t+'<small></small></span>';tour.querySelector("small").textContent=sub};
+  var stop=function(){if(!timer)return;clearInterval(timer);timer=0;tour.setAttribute("aria-pressed","false");label("Take the tour","Fly round the sights")};
+  var fly=function(){var b=views.querySelectorAll(".vbtn");if(!b.length)return stop();if(step>=b.length)return stop();
+    var v=b[step];v.click();views.scrollTo({left:v.offsetLeft-views.clientWidth/2+v.offsetWidth/2,behavior:calm?"auto":"smooth"});
+    label("Stop the tour",v.textContent.trim()+" ("+(step+1)+" of "+b.length+")");step++};
+  label("Take the tour","Fly round the sights");
+  tour.addEventListener("click",function(){if(timer)return stop();step=1;tour.setAttribute("aria-pressed","true");fly();timer=setInterval(fly,5000)});
+  // any hand on the map or the view bar ends the tour
+  ["pointerdown","wheel","keydown"].forEach(function(n){[d.getElementById("fig"),views].forEach(function(el){if(el)el.addEventListener(n,function(e){if(e.isTrusted)stop()},{passive:true})})});
+  var show=function(){var L=d.getElementById("loading");if(L&&getComputedStyle(L).display!=="none"){setTimeout(show,400);return}dock.hidden=false};show();
+  var fest=d.getElementById("festChip");
+  if(fest&&!calm){var was=fest.getAttribute("aria-pressed");new MutationObserver(function(){var on=fest.getAttribute("aria-pressed");
+    if(on==="true"&&was!=="true")for(var i=0;i<45;i++){var p=d.createElement("span");p.className="mu-petal";p.setAttribute("aria-hidden","true");p.style.left=Math.random()*100+"vw";p.style.animationDuration=(3+Math.random()*3)+"s";p.style.animationDelay=Math.random()*1.5+"s";d.body.appendChild(p);setTimeout(function(n){n.remove()},8000,p)}
+    was=on}).observe(fest,{attributes:true,attributeFilter:["aria-pressed"]})}
+}
 // cross-fade the drawing when the season or festival changes: keep a picture of the old scene on top and let it go
 var fig=d.getElementById("fig");
 if(fig&&fig.getContext){

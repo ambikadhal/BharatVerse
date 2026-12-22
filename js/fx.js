@@ -27,7 +27,7 @@ chips.forEach(function(a){var t=$(a.getAttribute("href"));if(t)spy.push([a,t])})
 function spyNow(){var cur=null;spy.forEach(function(p){if(p[1].getBoundingClientRect().top<innerHeight*.35)cur=p[0]});
   chips.forEach(function(a){var on=a===cur;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
   if(cur){var j=cur.parentNode;if(j.scrollTo)j.scrollTo({left:cur.offsetLeft-24,behavior:"smooth"})}}
-var fr=$(".frame"),img=$(".frame img"),setY=img?gsap.quickSetter(img,"y","px"):null;
+var fr=$(".frame"),img=$(".frame>img"),setY=img?gsap.quickSetter(img,"y","px"):null;
 if(fr&&matchMedia("(hover:hover)").matches){
   var rx=gsap.quickTo(fr,"rotationX",{duration:.6,ease:"power3.out"}),ry=gsap.quickTo(fr,"rotationY",{duration:.6,ease:"power3.out"});
   gsap.set(fr,{transformPerspective:1100});

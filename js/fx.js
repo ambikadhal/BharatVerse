@@ -22,11 +22,11 @@ if(isGuide){bar=d.createElement("div");bar.setAttribute("aria-hidden","true");
 var setX=bar?gsap.quickSetter(bar,"scaleX"):null;
 var top=d.createElement("button");top.type="button";top.className="fx-top";top.setAttribute("aria-label","Back to top");top.innerHTML="&#8593;";
 top.addEventListener("click",function(){lenis.scrollTo(0,{duration:1.2})});d.body.appendChild(top);
-var chips=$$(".jump a"),spy=[];
+var chips=$$(".jump a"),spy=[],last=null;
 chips.forEach(function(a){var t=$(a.getAttribute("href"));if(t)spy.push([a,t])});
-function spyNow(){var cur=null;spy.forEach(function(p){if(p[1].getBoundingClientRect().top<innerHeight*.35)cur=p[0]});
+function spyNow(){var cur=null;spy.forEach(function(p){if(p[0].offsetWidth&&p[1].getBoundingClientRect().top<innerHeight*.35)cur=p[0]});
   chips.forEach(function(a){var on=a===cur;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
-  if(cur){var j=cur.parentNode;if(j.scrollTo)j.scrollTo({left:cur.offsetLeft-24,behavior:"smooth"})}}
+  if(cur){var j=cur.parentNode;if(cur!==last&&j.scrollTo)j.scrollTo({left:cur.offsetLeft-24,top:cur.offsetTop-j.clientHeight/2,behavior:"smooth"});last=cur}}
 var fr=$(".frame"),img=$(".frame>img"),setY=img?gsap.quickSetter(img,"y","px"):null;
 if(fr&&matchMedia("(hover:hover)").matches){
   var rx=gsap.quickTo(fr,"rotationX",{duration:.6,ease:"power3.out"}),ry=gsap.quickTo(fr,"rotationY",{duration:.6,ease:"power3.out"});

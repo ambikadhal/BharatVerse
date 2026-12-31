@@ -31,6 +31,7 @@
 
 ## About
 - [About](https://anokhabharat.com/about/): what the project is and who the drawing kit is by.
+- [Embed a map](https://anokhabharat.com/embed/): free code to show any of the maps on another website.
 - [Contact](https://anokhabharat.com/contact/): corrections and suggestions are welcome, with a source if possible.
 - [Privacy](https://anokhabharat.com/privacy/): analytics and hosting.
 
